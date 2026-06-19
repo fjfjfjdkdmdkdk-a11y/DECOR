@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dream Weddings | Decoration Services</title>
+    <style>
+        /* Modern, elegant styling for a wedding website */
+        body {
+            font-family: 'Georgia', serif;
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(rgba(255, 255, 255, 0.85), rgba(255, 255, 255, 0.85)), 
+                        url('https://images.unsplash.com/photo-1519741497674-611481863552?q=80&w=1200') no-repeat center center fixed;
+            background-size: cover;
+            color: #333;
+            text-align: center;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: 80px auto;
+            padding: 40px;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            border: 1px solid #eee;
+        }
+
+        h1 {
+            color: #b5838d;
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+
+        p.subtitle {
+            font-style: italic;
+            color: #666;
+            margin-bottom: 30px;
+        }
+
+        /* Elegant Buttons */
+        .cta-btn {
+            background-color: #e5989b;
+            color: white;
+            border: none;
+            padding: 15px 32px;
+            font-size: 1.1rem;
+            font-family: 'Georgia', serif;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(229, 152, 155, 0.4);
+        }
+
+        .cta-btn:hover {
+            background-color: #b5838d;
+            transform: translateY(-2px);
+        }
+
+        /* Form Styling */
+        .hidden {
+            display: none;
+        }
+
+        form {
+            text-align: left;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+            color: #555;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-family: inherit;
+            box-sizing: border-box;
+        }
+
+        input:focus {
+            border-color: #b5838d;
+            outline: none;
+        }
+
+        .submit-btn {
+            width: 100%;
+            background-color: #b5838d;
+            color: white;
+            border: none;
+            padding: 14px;
+            font-size: 1.2rem;
+            border-radius: 8px;
+            cursor: pointer;
+            font-family: 'Georgia', serif;
+        }
+
+        .submit-btn:hover {
+            background-color: #6d597a;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- PAGE 1: The Opening Welcome Screen -->
+    <div id="welcome-page" class="container">
+        <h1>Dream Weddings</h1>
+        <p class="subtitle">Crafting Magic for Your Special Day</p>
+        <p style="font-size: 1.2rem; margin-bottom: 40px;">Let us transform your venue into a fairy tale adventure.</p>
+        
+        <!-- The button requested -->
+        <button class="cta-btn" onclick="showBookingPage()">
+            Click here if you want our team at your door
+        </button>
+    </div>
+
+    <!-- PAGE 2: The Booking Form (Hidden at first) -->
+    <div id="booking-page" class="container hidden">
+        <h1>Book Your Decoration</h1>
+        <p class="subtitle">Provide your details, and we'll secure your date</p>
+        
+        <!-- Formspree intercepts this to send a real email to you -->
+        <form action="https://formspree.io/f/xbdenadj" method="POST">
+            
+            <div class="form-group">
+                <label for="name">Your Full Name</label>
+                <input type="text" id="name" name="Client Name" placeholder="e.g. Tasina Rahman" required>
+            </div>
+
+            <div class="form-group">
+                <label for="phone">Phone Number</label>
+                <input type="tel" id="phone" name="Phone Number" placeholder="e.g. +123456789" required>
+            </div>
+
+            <div class="form-group">
+                <label for="address">Event Venue Address</label>
+                <input type="text" id="address" name="Address" placeholder="Where is the magic happening?" required>
+            </div>
+
+            <div class="form-group">
+                <label for="date">When should we come to decorate?</label>
+                <input type="datetime-local" id="date" name="Decoration Date & Time" required>
+            </div>
+
+            <!-- Beautiful extra: Theme Choice -->
+            <div class="form-group">
+                <label for="theme">Preferred Wedding Theme Style</label>
+                <input type="text" id="theme" name="Preferred Theme" placeholder="e.g. Pastel Floral, Royal Gold, Minimalist Bohemian">
+            </div>
+
+            <button type="submit" class="submit-btn">Confirm Order & Send Request</button>
+        </form>
+    </div>
+
+    <script>
+        // Simple JavaScript logic to handle transition between screens
+        function showBookingPage() {
+            document.getElementById('welcome-page').classList.add('hidden');
+            document.getElementById('booking-page').classList.remove('hidden');
+        }
+    </script>
+
+</body>
+</html>
